@@ -1,0 +1,8 @@
+services:
+  cross-platform-api:
+    build:
+      context: ./src/CrossPlatformApi
+      dockerfile: Dockerfile.windows
+    image: cross-platform-api:windows
+    ports:
+      - "8080:8080"

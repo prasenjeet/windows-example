@@ -1,0 +1,19 @@
+# Windows container build (run on a Windows Docker host / Docker Desktop in Windows container mode)
+# Swap "ltsc2022" for "ltsc2019" if your host runs an older Windows Server/10 version.
+FROM mcr.microsoft.com/dotnet/sdk:8.0-nanoserver-ltsc2022 AS build
+WORKDIR C:\src
+
+COPY CrossPlatformApi.csproj .
+RUN dotnet restore CrossPlatformApi.csproj
+
+COPY . .
+RUN dotnet publish CrossPlatformApi.csproj -c Release -o C:\app\publish --no-restore
+
+FROM mcr.microsoft.com/dotnet/aspnet:8.0-nanoserver-ltsc2022
+WORKDIR C:\app
+COPY --from=build C:\app\publish .
+
+ENV ASPNETCORE_URLS=http://+:8080
+EXPOSE 8080
+
+ENTRYPOINT ["dotnet", "CrossPlatformApi.dll"]

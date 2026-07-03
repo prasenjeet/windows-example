@@ -1,0 +1,8 @@
+services:
+  cross-platform-api:
+    build:
+      context: ./src/CrossPlatformApi
+      dockerfile: Dockerfile.linux
+    image: cross-platform-api:linux
+    ports:
+      - "8080:8080"
